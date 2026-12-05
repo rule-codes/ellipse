@@ -1,7 +1,7 @@
 @_exported public import Magnitude
 @_exported public import Rotation
 
-public struct Ellipse<Point, Length: Magnitude::Scalar, Angular: BinaryFloatingPoint> {
+public struct Ellipse<Point, Length: Magnitude.Scalar, Angular: BinaryFloatingPoint> {
     public var center: Point
     public let semiMajor: Magnitude<Length>
     public let semiMinor: Magnitude<Length>

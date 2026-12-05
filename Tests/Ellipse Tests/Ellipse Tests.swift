@@ -37,7 +37,7 @@ extension `Ellipse Tests` {
             let ellipse = Ellipse<Int, Int, Double>.circle(center: 0, radius: .zero)
             let arc = Ellipse.Arc(
                 ellipse: ellipse,
-                interval: try Angle.Sweep<Double>(start: Radian(_unchecked: 1), amount: Radian(_unchecked: 2))
+                interval: try Angle.Sweep<Double>(start: Angle.Radian.Value(_unchecked: 1), amount: Angle.Radian.Value(_unchecked: 2))
             )
             #expect(try arc.reversed().ellipse == ellipse)
             #expect(try arc.reversed().interval.start.underlying == 3)
