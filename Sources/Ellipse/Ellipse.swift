@@ -23,28 +23,6 @@ extension Ellipse {
     }
 }
 
-extension Ellipse {
-    @available(
-        *,
-        deprecated,
-        message: "rewrite: Ellipse(center: $0, semiaxes: try .init(major: $1, minor: $2), orientation: $3)"
-    )
-    public init(
-        center: Point,
-        semiMajor: Magnitude<Length>,
-        semiMinor: Magnitude<Length>,
-        orientation: Rotation<2, Angular>
-    ) throws(Error) {
-        self.init(center: center, semiaxes: try Semiaxes(major: semiMajor, minor: semiMinor), orientation: orientation)
-    }
-
-    @available(*, deprecated, renamed: "semiaxes.major")
-    public var semiMajor: Magnitude<Length> { semiaxes.major }
-
-    @available(*, deprecated, renamed: "semiaxes.minor")
-    public var semiMinor: Magnitude<Length> { semiaxes.minor }
-}
-
 extension Ellipse: Equatable where Point: Equatable {}
 extension Ellipse: Hashable where Point: Hashable, Length: Hashable, Angular: Hashable {}
 extension Ellipse: Sendable where Point: Sendable, Length: Sendable, Angular: Sendable {}
