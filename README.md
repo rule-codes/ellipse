@@ -1,6 +1,6 @@
 # ellipse
 
-Use this package when you need an oriented ellipse, or an arc of one, as a plain value over any point type: start from `Ellipse<Point, Length, Angular>`, take `Ellipse.circle` for the equal-axis case, and `Ellipse.Arc` for a swept portion. For a round shape with no orientation use Ball from swift-ball, and for an arc of a circle use Arc from swift-arc.
+Use this package when you need an oriented ellipse, or an arc of one, as a plain value over any point type: start from `Ellipse<Point, Length, Angular>`, take `Ellipse.circle` for the equal-axis case, and `Ellipse.Arc` for a swept portion. For a round shape with no orientation use Ball from ball, and for an arc of a circle use Arc from arc.
 
 ## Laws
 
