@@ -1,4 +1,5 @@
 import Ellipse
+import Ellipse_Test_Support
 import Foundation
 import Testing
 
@@ -6,18 +7,25 @@ enum `Ellipse Tests` {}
 
 extension `Ellipse Tests` {
     @Suite struct `Ellipse constituent contracts` {
-        @Test func `Major and minor axes must be ordered`() throws {
-            #expect(throws: Ellipse<Int, Int, Double>.Error.unorderedAxes) {
-                try Ellipse<Int, Int, Double>.Semiaxes(
-                    major: Magnitude(validating: 2),
-                    minor: Magnitude(validating: 3)
-                )
-            }
+        @Test func `Semiaxes keep their order as given`() throws {
+            let semiaxes = Ellipse<Int, Int, Double>.Semiaxes(
+                major: try Magnitude(validating: 2),
+                minor: try Magnitude(validating: 3)
+            )
+            #expect(semiaxes.length(.major).value == 2)
+            #expect(semiaxes.length(.minor).value == 3)
         }
+        @Test func `Semiaxes from lengths validate each length`() throws {
+            let semiaxes = try Ellipse<Int, Int, Double>.Semiaxes(major: 2, minor: 3)
+            #expect(semiaxes.major.value == 2)
+            #expect(semiaxes.minor.value == 3)
+            #expect(throws: Magnitude<Int>.Error.negative) { try Ellipse<Int, Int, Double>.Semiaxes(major: -1, minor: 3) }
+        }
+
         @Test func `Zero axes are accepted as degenerate boundary parameters`() throws {
             let ellipse = Ellipse(
                 center: "origin",
-                semiaxes: try .init(major: Magnitude<Int>.zero, minor: .zero),
+                semiaxes: .init(major: Magnitude<Int>.zero, minor: .zero),
                 orientation: Rotation<2, Double>.identity
             )
             #expect(ellipse.semiaxes.major == .zero)
@@ -48,16 +56,26 @@ extension `Ellipse Tests` {
             #expect(decoded == ellipse)
             #expect(try JSONDecoder().decode(Ellipse<Int, Int, Double>.self, from: JSONEncoder().encode(ellipse)) == ellipse)
         }
-        @Test func `Decoding revalidates axis ordering and round trips arcs`() throws {
+        @Test func `Decoding keeps unordered axes and round trips arcs`() throws {
             let ellipse = Ellipse<Int, Int, Double>.circle(center: 1, radius: try Magnitude(validating: 2))
             let arc = Ellipse.Arc(ellipse: ellipse, interval: try Angle.Sweep<Double>(start: .zero, amount: .pi.two))
             #expect(try JSONDecoder().decode(Ellipse<Int, Int, Double>.Arc.self, from: JSONEncoder().encode(arc)) == arc)
-            #expect(throws: DecodingError.self) {
-                try JSONDecoder().decode(
-                    Ellipse<Int, Int, Double>.self,
-                    from: Data(#"{"center":0,"semiMajor":1,"semiMinor":2,"orientation":{"planes":[]}}"#.utf8)
-                )
-            }
+            let tall = try JSONDecoder().decode(
+                Ellipse<Int, Int, Double>.self,
+                from: Data(#"{"center":0,"semiMajor":1,"semiMinor":2,"orientation":{"planes":[]}}"#.utf8)
+            )
+            #expect(tall.semiaxes.minor.value == 2)
+        }
+        @Test func `Mapping the center keeps the shape`() throws {
+            let ellipse = Ellipse<Int, Int, Double>.circle(center: 1, radius: try Magnitude(validating: 2))
+            let arc = Ellipse.Arc(ellipse: ellipse, interval: try Angle.Sweep<Double>(start: .zero, amount: .pi.half))
+            let identity = Ellipse<Int, Int, Double>.Laws.identity(ellipse)
+            let composition = Ellipse<Int, Int, Double>.Laws.composition(ellipse, { $0 + 1 }, then: { $0 * 2 })
+            let arcIdentity = Ellipse<Int, Int, Double>.Laws.identity(arc)
+            #expect(identity)
+            #expect(composition)
+            #expect(arcIdentity)
+            #expect(ellipse.map { $0 * 3 }.center == 3)
         }
     }
 }

@@ -1,6 +1,7 @@
 public import Rotation
 
 extension Ellipse {
+    @frozen
     public struct Arc {
         public var ellipse: Ellipse
         public var interval: Angle.Sweep<Angular>
@@ -14,6 +15,14 @@ extension Ellipse {
 extension Ellipse.Arc {
     public func reversed() throws(Angle.Sweep<Angular>.Error) -> Self {
         Self(ellipse: ellipse, interval: try interval.reversed())
+    }
+}
+
+extension Ellipse.Arc {
+    public func map<Result, Failure: Swift::Error>(
+        _ transform: (Point) throws(Failure) -> Result
+    ) throws(Failure) -> Ellipse<Result, Length, Angular>.Arc {
+        Ellipse<Result, Length, Angular>.Arc(ellipse: try ellipse.map(transform), interval: interval)
     }
 }
 

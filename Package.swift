@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "ellipse",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
-    products: [.library(name: "Ellipse", targets: ["Ellipse"])],
+    products: [.library(name: "Ellipse", targets: ["Ellipse"]), .library(name: "Ellipse Test Support", targets: ["Ellipse Test Support"])],
     dependencies: [
         .package(url: "https://github.com/rule-codes/magnitude", branch: "main"),
         .package(url: "https://github.com/rule-codes/rotation", branch: "main"),
@@ -17,7 +17,12 @@ let package = Package(
                 .product(name: "Rotation", package: "rotation"),
             ]
         ),
-        .testTarget(name: "Ellipse Tests", dependencies: [.target(name: "Ellipse")]),
+        .target(
+            name: "Ellipse Test Support",
+            dependencies: [.target(name: "Ellipse")],
+            path: "Tests/Support"
+        ),
+        .testTarget(name: "Ellipse Tests", dependencies: [.target(name: "Ellipse Test Support"), .target(name: "Ellipse")]),
     ],
     swiftLanguageModes: [.v6]
 )

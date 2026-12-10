@@ -1,9 +1,10 @@
 public import Magnitude
 public import Rotation
 
+@frozen
 public struct Ellipse<Point, Length: Magnitude.Scalar, Angular: BinaryFloatingPoint> {
     public var center: Point
-    public let semiaxes: Semiaxes
+    public var semiaxes: Semiaxes
     public var orientation: Rotation<2, Angular>
 
     public init(center: Point, semiaxes: Semiaxes, orientation: Rotation<2, Angular>) {
@@ -20,6 +21,14 @@ extension Ellipse {
         orientation: Rotation<2, Angular> = .identity
     ) -> Self {
         Self(center: center, semiaxes: Semiaxes(radius: radius), orientation: orientation)
+    }
+}
+
+extension Ellipse {
+    public func map<Result, Failure: Swift::Error>(
+        _ transform: (Point) throws(Failure) -> Result
+    ) throws(Failure) -> Ellipse<Result, Length, Angular> {
+        Ellipse<Result, Length, Angular>(center: try transform(center), semiaxes: .init(major: semiaxes.major, minor: semiaxes.minor), orientation: orientation)
     }
 }
 
@@ -52,16 +61,7 @@ extension Ellipse: Sendable where Point: Sendable, Length: Sendable, Angular: Se
             let major = try c.decode(Magnitude<Length>.self, forKey: .major)
             let minor = try c.decode(Magnitude<Length>.self, forKey: .minor)
             let orientation = try c.decode(Rotation<2, Angular>.self, forKey: .orientation)
-            let semiaxes: Semiaxes
-            do { semiaxes = try Semiaxes(major: major, minor: minor) } catch {
-                throw DecodingError.dataCorrupted(
-                    .init(
-                        codingPath: decoder.codingPath,
-                        debugDescription: "Ellipse semi-major length must be at least its semi-minor length"
-                    )
-                )
-            }
-            self.init(center: center, semiaxes: semiaxes, orientation: orientation)
+            self.init(center: center, semiaxes: Semiaxes(major: major, minor: minor), orientation: orientation)
         }
     }
 #endif
