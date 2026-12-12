@@ -29,7 +29,7 @@
             Self.record("Ellipse.Semiaxes.init(major:minor:)", expected: 0) {
                 Benchmark.consume(Ellipse<Swift.Double, Swift.Double, Swift.Double>.Semiaxes(major: major, minor: minor))
                 do {
-                    Benchmark.consume(try Ellipse<Swift.Double, Swift.Double, Swift.Double>.Semiaxes(major: 2, minor: 1))
+                    Benchmark.consume(try Ellipse<Swift.Double, Swift.Double, Swift.Double>.Semiaxes(major: major.value, minor: minor.value))
                 } catch {}
             }
             Self.record("Ellipse.Semiaxes.init(radius:)", expected: 0) {

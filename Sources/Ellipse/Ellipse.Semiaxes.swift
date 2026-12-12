@@ -14,6 +14,7 @@ extension Ellipse {
 }
 
 extension Ellipse.Semiaxes {
+    @_disfavoredOverload
     public init(major: Length, minor: Length) throws(Magnitude<Length>.Error) {
         self.major = try Magnitude(validating: major)
         self.minor = try Magnitude(validating: minor)

@@ -16,10 +16,17 @@ extension `Ellipse Tests` {
             #expect(semiaxes.length(.minor).value == 3)
         }
         @Test func `Semiaxes from lengths validate each length`() throws {
-            let semiaxes = try Ellipse<Int, Int, Double>.Semiaxes(major: 2, minor: 3)
+            let (two, three, negative) = (2, 3, -1)
+            let semiaxes = try Ellipse<Int, Int, Double>.Semiaxes(major: two, minor: three)
             #expect(semiaxes.major.value == 2)
             #expect(semiaxes.minor.value == 3)
-            #expect(throws: Magnitude<Int>.Error.negative) { try Ellipse<Int, Int, Double>.Semiaxes(major: -1, minor: 3) }
+            #expect(throws: Magnitude<Int>.Error.negative) { try Ellipse<Int, Int, Double>.Semiaxes(major: negative, minor: three) }
+        }
+
+        @Test func `Semiaxes given as literals need no try`() {
+            let semiaxes = Ellipse<Int, Int, Double>.Semiaxes(major: 2, minor: 3)
+            #expect(semiaxes.major.value == 2)
+            #expect(semiaxes.minor.value == 3)
         }
 
         @Test func `Zero axes are accepted as degenerate boundary parameters`() throws {
