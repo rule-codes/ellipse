@@ -1,6 +1,6 @@
 extension Ellipse.Arc {
     @frozen
-    public enum Extent: Sendable, Hashable, CaseIterable {
+    public enum Extent: Hashable, CaseIterable {
         case minor
         case major
     }

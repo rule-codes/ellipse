@@ -1,6 +1,6 @@
 extension Ellipse {
     @frozen
-    public enum Axis: Sendable, Hashable, CaseIterable {
+    public enum Axis: Hashable, CaseIterable {
         case major
         case minor
     }
