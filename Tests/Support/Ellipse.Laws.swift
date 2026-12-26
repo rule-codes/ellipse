@@ -1,7 +1,6 @@
 public import Ellipse
 
 extension Ellipse {
-    @frozen
     public enum Laws {}
 }
 
